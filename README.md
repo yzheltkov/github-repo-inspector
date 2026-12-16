@@ -1,30 +1,110 @@
 # GitHub Repository Inspector
 
+![Version](https://img.shields.io/badge/version-0.1.0-0D1117?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.12+-0D1117?style=flat-square&logo=python&logoColor=C4E879)
+![HTTPX](https://img.shields.io/badge/HTTPX-0D1117?style=flat-square)
+![Pydantic](https://img.shields.io/badge/Pydantic-0D1117?style=flat-square&logo=pydantic&logoColor=C4E879)
+![Pytest](https://img.shields.io/badge/Pytest-0D1117?style=flat-square&logo=pytest&logoColor=C4E879)
+
 **Inspect. Analyze. Improve.**
 
-A cross-platform Python CLI for inspecting GitHub repositories.
+A Python CLI tool for inspecting, analyzing and improving GitHub repositories.
 
-## Status
+## Features
 
-Project foundation (v0.0.1). GitHub API integration is planned for the first feature branch.
+- GitHub REST API integration
+- Authentication through GitHub CLI or environment variables
+- Public and private repository discovery
+- Automatic API pagination
+- Repository metadata validation
+- API error and rate-limit handling
+- Rich terminal interface
+- Automated unit tests
 
-## Development setup (Windows PowerShell)
+## Requirements
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\.venv\Scripts\python.exe -m repo_inspector version
-.\.venv\Scripts\python.exe -m pytest
+- Python 3.12+
+- GitHub account
+- GitHub CLI or a valid GitHub access token
+
+## Installation
+
+```bash
+git clone https://github.com/yzheltkov/github-repo-inspector.git
+cd github-repo-inspector
+python -m pip install -e ".[dev]"
 ```
 
-Never commit GitHub tokens or other secrets. The future API client will use an environment variable for authentication.
+## Authentication
+
+Authenticate using GitHub CLI:
+
+```bash
+gh auth login
+```
+
+Alternatively, configure the `GH_TOKEN` or `GITHUB_TOKEN` environment variable.
+
+Never store access tokens in source code or commit them to Git.
+
+## Usage
+
+Display application version:
+
+```bash
+repo-inspector version
+```
+
+List repositories:
+
+```bash
+repo-inspector repos
+```
+
+Display available commands:
+
+```bash
+repo-inspector --help
+```
+
+## Architecture
+
+```text
+repo_inspector/
+├── __init__.py
+├── __main__.py
+├── cli.py
+├── config.py
+├── exceptions.py
+├── github_client.py
+└── models.py
+```
+
+## Testing
+
+```bash
+python -m pytest -v
+```
+
+Unit tests use HTTPX MockTransport and do not require a real GitHub connection.
 
 ## Roadmap
 
-- GitHub API client with pagination and error handling.
-- Repository analysis: README, license, tests and CI metadata.
-- Terminal dashboard, filtering and report export.
+- [x] Project Foundation
+- [x] GitHub API Client
+- [ ] Repository Analyzer
+- [ ] Advanced CLI Dashboard
+- [ ] JSON and CSV Export
+- [ ] Repository Health Score
+- [ ] Automated CI/CD
+- [ ] Release v1.0.0
 
 ## Author
 
-Yuri Zheltkov
+[Yuri Zheltkov](https://github.com/yzheltkov)
+
+Software Engineering · ML/DL & AI Engineering · SAP Engineering
+
+---
+
+**Inspect. Analyze. Improve.**
