@@ -1,3 +1,4 @@
+
 """GitHub API data models."""
 
 from datetime import datetime
@@ -37,3 +38,41 @@ class GitHubRepository(BaseModel):
     created_at: datetime
     updated_at: datetime
     pushed_at: datetime | None = None
+
+
+class GitHubTreeEntry(BaseModel):
+    """A file or directory in a Git repository."""
+
+    path: str
+    type: str
+    sha: str
+    size: int | None = None
+
+
+class GitHubRepositoryTree(BaseModel):
+    """Git repository tree returned by GitHub."""
+
+    sha: str
+    tree: list[GitHubTreeEntry]
+    truncated: bool = False
+
+
+class RepositoryAnalysis(BaseModel):
+    """Repository inspection results."""
+
+    repository: GitHubRepository
+
+    has_readme: bool | None = None
+    has_license: bool | None = None
+    has_gitignore: bool | None = None
+    has_tests: bool | None = None
+    has_ci: bool | None = None
+    has_docs: bool | None = None
+    has_agents: bool | None = None
+    has_contributing: bool | None = None
+
+    total_files: int | None = None
+
+    empty: bool = False
+    truncated: bool = False
+    error: str | None = None

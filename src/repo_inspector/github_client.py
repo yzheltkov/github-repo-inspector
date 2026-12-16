@@ -1,14 +1,18 @@
 """GitHub REST API client."""
 
 import httpx
-
+from urllib.parse import quote
 from repo_inspector.config import GitHubConfig
 from repo_inspector.exceptions import (
     AuthenticationError,
+    EmptyRepositoryError,
     GitHubAPIError,
     RateLimitError,
 )
-from repo_inspector.models import GitHubRepository
+from repo_inspector.models import (
+    GitHubRepository,
+    GitHubRepositoryTree,
+)
 
 
 class GitHubClient:
@@ -72,6 +76,15 @@ class GitHubClient:
                     "GitHub API rate limit exceeded."
                 )
 
+        if (
+            response.status_code == 409
+            and "git/trees/" in endpoint
+            and "empty" in response.text.lower()
+        ):
+            raise EmptyRepositoryError(
+                "The Git repository is empty."
+            )
+        
         if response.is_error:
             raise GitHubAPIError(
                 f"GitHub API returned HTTP {response.status_code}."
@@ -128,3 +141,27 @@ class GitHubClient:
             params = None
 
         return repositories
+
+
+    def get_repository_tree(
+        self,
+        repository: GitHubRepository,
+    ) -> GitHubRepositoryTree:
+        """Retrieve the repository file tree recursively."""
+
+        owner = quote(repository.owner.login, safe="")
+        name = quote(repository.name, safe="")
+        branch = quote(repository.default_branch, safe="")
+
+        endpoint = (
+            f"/repos/{owner}/{name}/git/trees/{branch}"
+        )
+
+        response = self._get(
+            endpoint,
+            params={"recursive": "1"},
+        )
+
+        return GitHubRepositoryTree.model_validate(
+            response.json()
+        )
