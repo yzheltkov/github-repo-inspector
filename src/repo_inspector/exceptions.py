@@ -15,3 +15,6 @@ class AuthenticationError(GitHubAPIError):
 
 class RateLimitError(GitHubAPIError):
     """GitHub API rate limit exceeded."""
+
+class EmptyRepositoryError(GitHubAPIError):
+    """The Git repository is empty."""
